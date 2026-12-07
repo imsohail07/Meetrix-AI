@@ -1,8 +1,8 @@
-import Link from "next/link"
-import { VideoIcon, BanIcon } from "lucide-react"
+import Link from "next/link";
+import { VideoIcon, BanIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button"
-import { EmptyState } from "@/components/empty-state"
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/empty-state";
 
 interface Props {
   meetingId: string;
@@ -16,13 +16,14 @@ export const UpcomingState = ({
   isCancelling,
 }: Props) => {
   return (
-    <div className="bg-white rounded-lg px-4 py-5 flex flex-col gap-y-8 items-center justify-center">
+    <div className="flex flex-col items-center justify-center gap-y-8 rounded-lg bg-white px-4 py-5">
       <EmptyState
         image="/upcoming.svg"
         title="Not started yet"
         description="Once you start this meeting, a summary will appear here"
       />
-      <div className="flex flex-col-reverse lg:flex-row lg:justify-center items-center gap-2 w-full">
+
+      <div className="flex w-full flex-col-reverse items-center gap-2 lg:flex-row lg:justify-center">
         <Button
           variant="secondary"
           className="w-full lg:w-auto"
@@ -32,7 +33,9 @@ export const UpcomingState = ({
           <BanIcon />
           Cancel meeting
         </Button>
+
         <Button
+          nativeButton={false}
           disabled={isCancelling}
           render={<Link href={`/call/${meetingId}`} />}
           className="w-full lg:w-auto"
@@ -42,5 +45,5 @@ export const UpcomingState = ({
         </Button>
       </div>
     </div>
-  )
-}
+  );
+};
